@@ -41,13 +41,13 @@ class Customer:
 
 
 class InvoiceItem:
-    def __init__(self, description, quantity, price):
-        self.description = description
+    def __init__(self, product, quantity):
+        self.product = product
         self.quantity = quantity
-        self.price = price
+        
 
     def total(self):                                           #returns the total of 1 item in the invoice
-        return self.quantity * self.price
+        return self.quantity * self.product.price
 
 
 
@@ -80,7 +80,7 @@ class Invoice:
         for item in self.items:
             print(
                 
-                f"{item.description}: "
+                f"{item.product.description}: "
                 f" X{item.quantity} "
                 f" R{item.total():.2f}"
             )
@@ -88,6 +88,10 @@ class Product:
     def __init__(self, description, price):
         self.description = description
         self.price = price
+        self.products = []                                    #add the product to a list of products so you can use invoice_item1.product.description
+
+    def add_product(self, product):                          #adds the products to the products list
+        self.products.append(product)
 
                 
         
@@ -122,18 +126,6 @@ customers = [
     customer2
 ]
 
-invoice_item1 = InvoiceItem(
-    "Backpack",
-    10,
-    215.37
-)
-
-invoice_item2 = InvoiceItem(
-    "Cap",
-    5,
-    99.99
-)
-
 product1 = Product(
     "Shirt",
     150.50
@@ -143,8 +135,25 @@ product2 = Product(
     25.50
 )
 
+
+invoice_item1 = InvoiceItem(
+    product1,
+    10
+   
+)
+
+invoice_item2 = InvoiceItem(
+    product2,
+    5,
+    
+)
+
+
 print(product1.description)
 print(product1.price)
+print(invoice_item1.product.description)
+print(invoice_item1.total())
+
 
 
 
