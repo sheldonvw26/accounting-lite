@@ -84,8 +84,12 @@ class Invoice:
                 f" X{item.quantity} "
                 f" R{item.total():.2f}"
             )
+class Product:
+    def __init__(self, description, price):
+        self.description = description
+        self.price = price
 
-        
+                
         
 
 customer1 = Customer(
@@ -129,6 +133,31 @@ invoice_item2 = InvoiceItem(
     5,
     99.99
 )
+
+product1 = Product(
+    "Shirt",
+    150.50
+)
+product2 = Product(
+    "Beanie",
+    25.50
+)
+
+print(product1.description)
+print(product1.price)
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 #invoice1.add_item(invoice_item1)                                           #adds the items(1 and 2) of the invoice to the object items
 #invoice1.add_item(invoice_item2)                                            
