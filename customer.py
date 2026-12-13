@@ -5,7 +5,7 @@ class Customer:
         self.email = email
         self.phone = phone
 
-    def customer_details(self):                                                                #returns the details of the customers as a list
+    def customer_details(self):                                                                #returns the details of the customers as a string
         return (
             f"{self.name},"                                                                    #notice no spaces for better sorting later
             f"{self.vat_number},"
@@ -66,14 +66,23 @@ class Invoice:
         print()
         self.display_items()                                                      #shows all items, quantity and the total 
         print()
-        print(f"Invoice Total: R{self.calculate_total():.2f}")
+        print(f"Invoice subtotal: R{self.subtotal():.2f}")
+        print(f"VAT: R{self.vat():.2f}")
+        print(f"Grand total: R{self.vat() + self.subtotal():.2f}")
 
 
-    def calculate_total(self):                             #returns the total of all the items in the invoice
+    def subtotal(self):                             #returns the total of all the items in the invoice
         total = 0
         for item in self.items:
             total += item.total()
         return total
+
+    def vat(self):
+        vat_total = round(self.calculate_total() * 0.15, 2)
+        return vat_total
+        
+
+        
 
     def display_items(self):                            #funtion is here and not in invoice items becuase this class knows all the items and invoice item only know about 1 item
 
@@ -88,14 +97,8 @@ class Product:
     def __init__(self, description, price):
         self.description = description
         self.price = price
-        self.products = []                                    #add the product to a list of products so you can use invoice_item1.product.description
 
-    def add_product(self, product):                          #adds the products to the products list
-        self.products.append(product)
-
-                
         
-
 customer1 = Customer(
     "Dischem",
     "123456789",
@@ -135,6 +138,10 @@ product2 = Product(
     25.50
 )
 
+products = {
+    product1,
+    product2
+}
 
 invoice_item1 = InvoiceItem(
     product1,
@@ -148,11 +155,15 @@ invoice_item2 = InvoiceItem(
     
 )
 
-
+invoice1.add_item(invoice_item1)                                           #adds the items(1 and 2) of the invoice to the object items
+invoice1.add_item(invoice_item2)                                            
+invoice1.display_invoice()
+print("_________________________")
 print(product1.description)
 print(product1.price)
 print(invoice_item1.product.description)
 print(invoice_item1.total())
+
 
 
 
