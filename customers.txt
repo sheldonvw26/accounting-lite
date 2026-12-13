@@ -1,0 +1,2 @@
+Dischem,123456789,acounts@dischem.co.za,0111234567
+Makro,987654321,accounts@makro.co.za,0119876543

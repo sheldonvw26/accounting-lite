@@ -1,0 +1,14 @@
+[
+    {
+        "name": "Dischem",
+        "vat_number": "123456789",
+        "email": "accounts@dischem.co.za",
+        "phone": "0111234567"
+    },
+    {
+        "name": "Makro",
+        "vat_number": "987654321",
+        "email": "accounts@makro.co.za",
+        "phone": "0119876543"
+    }
+]
