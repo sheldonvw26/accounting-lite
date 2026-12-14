@@ -1,39 +1,53 @@
-invoice = {
-    "company_name": "Vision Embroidery",
-    "customer_name": "Dischem",
-    "invoice_number": "INV0012345",
-    "date": "2026/12/09",
-    "items": [
-        {
-        "description": "Backpack",
-        "quantity": 10,
-        "price": 215.37
-    },
-    {
-        "description": "Cap",
-        "quantity": 5,
-        "price": 99.99
-    }       
-    ]
+class InvoiceItem:
+    def __init__(self, product, quantity):
+        self.product = product
+        self.quantity = quantity
+        
 
-}
+    def total(self):                                           #returns the total of 1 item in the invoice
+        return self.quantity * self.product.price
 
-#grand_total = 0
 
-#for item in invoice["items"]:
 
-#    exclusive = item["quantity"] * item["price"]
-#    vat = round(exclusive * 0.15, 2)
-#    inclusive = exclusive + vat
+class Invoice:
+    def __init__(self, invoice_number, customer):
+        self.invoice_number = invoice_number
+        self.customer = customer
+        self.items =[]
 
-#    print(f'{item["description"]}')
-#    print(f'Exclusive: R{exclusive:.2f}')
-#    print(f'Vat: R{vat:.2f}')
-#    print(f'Inclusive: R{inclusive:.2f}')
-#    print()
-          
-          
+    def add_item(self, item):
+        self.items.append(item)
 
-    #grand_total += line_inclustotal
+    def display_invoice(self):
+        print(f"Invoice number: {self.invoice_number}")
+        print(f"Customer: {self.customer.name}")
+        print()
+        self.display_items()                                                      #shows all items, quantity and the total 
+        print()
+        print(f"Invoice subtotal: R{self.subtotal():.2f}")
+        print(f"VAT: R{self.vat():.2f}")
+        print(f"Grand total: R{self.vat() + self.subtotal():.2f}")
 
-#print(f'\nGrand Total: R{grand_total: .2f}')
+
+    def subtotal(self):                             #returns the total of all the items in the invoice
+        total = 0
+        for item in self.items:
+            total += item.total()
+        return total
+
+    def vat(self):
+        vat_total = round(self.calculate_total() * 0.15, 2)
+        return vat_total
+        
+
+        
+
+    def display_items(self):                            #funtion is here and not in invoice items becuase this class knows all the items and invoice item only know about 1 item
+
+        for item in self.items:
+            print(
+                
+                f"{item.product.description}: "
+                f" X{item.quantity} "
+                f" R{item.total():.2f}"
+            )

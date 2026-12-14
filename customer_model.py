@@ -1,0 +1,41 @@
+class Customer:
+    def __init__(self, name, vat_number, email, phone):
+        self.name = name
+        self.vat_number = vat_number
+        self.email = email
+        self.phone = phone
+
+    def customer_details(self):                                                                #returns the details of the customers as a string
+        return (
+            f"{self.name},"                                                                    #notice no spaces for better sorting later
+            f"{self.vat_number},"
+            f"{self.email},"
+            f"{self.phone}"
+        )
+
+    def display_name(self):
+        print(self.name)
+
+    def update_email(self,new_email):
+        self.email = new_email
+
+    def to_dict(self):                                                                            #customer.to_dict() converts customers objects to dict format
+        return{                                                                                   #{} creates a dictionary
+            "name": self.name,
+            "vat_number": self.vat_number,
+            "email": self.email,
+            "phone": self.phone   
+        } 
+    
+    @classmethod
+    def from_dict(cls, data):                                                    #oppostite of to_dict()
+                                                                                 #converts dict to customers objects
+        return cls(
+            data["name"],
+            data["vat_number"],
+            data["email"],
+            data["phone"]
+        )
+
+        
+
