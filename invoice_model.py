@@ -17,7 +17,8 @@ invoice = {
     ]
 
 }
-grand_total = 0
+
+#grand_total = 0
 
 #for item in invoice["items"]:
 

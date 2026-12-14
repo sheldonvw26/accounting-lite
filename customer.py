@@ -98,6 +98,19 @@ class Product:
         self.description = description
         self.price = price
 
+    def to_dict(self):
+        return {
+            "description": self.description,
+            "price": self.price
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+
+        return cls(
+            data["description"],
+            data["price"]
+        )
         
 customer1 = Customer(
     "Dischem",
@@ -138,46 +151,34 @@ product2 = Product(
     25.50
 )
 
-products = {
+products = [
     product1,
     product2
-}
+]
+
 
 invoice_item1 = InvoiceItem(
     product1,
-    10
-   
+    10 
 )
+
 
 invoice_item2 = InvoiceItem(
     product2,
-    5,
-    
+    5,  
 )
 
 invoice1.add_item(invoice_item1)                                           #adds the items(1 and 2) of the invoice to the object items
-invoice1.add_item(invoice_item2)                                            
-invoice1.display_invoice()
-print("_________________________")
-print(product1.description)
-print(product1.price)
-print(invoice_item1.product.description)
-print(invoice_item1.total())
+invoice1.add_item(invoice_item2)  
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+print(product1.to_dict())
+print(product2.to_dict())
+#invoice1.display_invoice()
+#print("_________________________")
+#print(product1.description)
+#print(product1.price)
+#print(invoice_item1.product.description)
+#print(invoice_item1.total())
 
 #invoice1.add_item(invoice_item1)                                           #adds the items(1 and 2) of the invoice to the object items
 #invoice1.add_item(invoice_item2)                                            

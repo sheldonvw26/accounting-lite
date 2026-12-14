@@ -1,6 +1,18 @@
 #loads the data into the json file
 import json
 
+
+products = [
+    {
+    "description": "Shirt",
+    "price": 150.50
+    },
+    {
+    "description": "Beanie",
+    "price": 25.50
+    }
+]
+
 customers = [                                                             #this is a list with dictionaries inside
     {
         "name": "Dischem",
@@ -16,7 +28,8 @@ customers = [                                                             #this 
     }
 ]
     
-
+with open("products.json", "w") as file:
+    json.dump(products, file, indent=4)
 
 with open("customers.json", "w") as file:
     json.dump(customers, file, indent=4)
