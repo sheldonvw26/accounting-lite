@@ -18,12 +18,9 @@ def load_product():
     products_data = []
 
     with open("products.json", "r") as file:
-        product_data = json.load(file)
+        products_data = json.load(file)
 
-    for product in product_data:  
+    for product in products_data:  
         loaded_product = Product.from_dict(product)                    
-        products_data.append(loaded_product)                          
+    return loaded_product                          
 
-    for product in products_data:
-    #
-        print(product.description)                                     

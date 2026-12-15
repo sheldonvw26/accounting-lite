@@ -22,8 +22,6 @@ def load_customer():
 
     for customer in customers_data:  
         loaded_customer = Customer.from_dict(customer)                    
-        customers_data.append(loaded_customer)                          
+    return loaded_customer                                    # we want the objects and not the dict so we can use the data elsewere
 
-    for customer in customers_data:
-    #
-        print(customer.name)                            
+                          
