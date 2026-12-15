@@ -125,3 +125,47 @@ with open("customers.json", "r") as file:
 #customer2.display_name()
 #print(customer1.to_dict())
 #print(customer2.to_dict())
+#invoice1.add_item(invoice_item1)                                           #adds the items(1 and 2) of the invoice to the object items
+#invoice1.add_item(invoice_item2)  
+
+#print(product1.to_dict())
+#print(product2.to_dict())
+#invoice1.display_invoice()
+#print("_________________________")
+#print(product1.description)
+#print(product1.price)
+#print(invoice_item1.product.description)
+#print(invoice_item1.total())
+
+#invoice1.add_item(invoice_item1)                                           #adds the items(1 and 2) of the invoice to the object items
+#invoice1.add_item(invoice_item2)                                            
+
+#for customer in customers:                                                 #shows all customers names
+#    customer.display_name()
+#    print("____________________")
+
+
+#print(customer1.email)
+#customer1.update_email("newaccounts@dischem.co.za")                         #updates the email of customer1
+#print()
+#print(customer1.email)
+#print(invoice1.customer.name)   
+#print(invoice1.invoice_number)
+#print(invoice1.customer.email)
+#print(invoice1.customer.phone)
+#print()
+#print(invoice_item1.total())                                                 # calculates the the total ove one item in an invoice
+#invoice1.display_invoice()
+
+#print()
+#for item in invoice1.items:                                                   #shows all the items in invoice1
+    #print(item.description)
+#print()
+#print(f"Invoice Total: R{invoice1.calculate_total():.2f}")                   #shows the total off all items in an invoice
+#customer1.display_name()
+#invoice1.display_invoice()
+#print("__________________________")
+#invoice2.display_invoice()
+#customer2.display_name()
+#print(customer1.to_dict())
+#print(customer2.to_dict())

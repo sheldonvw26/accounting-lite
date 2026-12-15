@@ -1,5 +1,5 @@
 import json
-from customer import Product
+from product_model import Product
 
 products_data = []
 

@@ -1,5 +1,5 @@
 import json
-from customer import Customer
+from customer_model import Customer
 
 loaded_customers = []
 
