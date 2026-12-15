@@ -16,11 +16,12 @@ def save_product(products):                           #products-wil be a list of
 #converts json into a list of dict 
 def load_product():
     products_data = []
-
+    loaded_products = []
     with open("products.json", "r") as file:
         products_data = json.load(file)
 
     for product in products_data:  
-        loaded_product = Product.from_dict(product)                    
-    return loaded_product                          
+        loaded_product = Product.from_dict(product) 
+        loaded_products.append(loaded_product)
+    return loaded_products                         
 

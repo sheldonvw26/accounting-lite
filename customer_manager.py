@@ -16,12 +16,14 @@ def save_customer(customers):                           #customers-wil be a list
 #converts json into a list of dict 
 def load_customer():
     customers_data = []
+    loaded_customers = []                                       
 
     with open("customers.json", "r") as file:
         customers_data = json.load(file)
 
     for customer in customers_data:  
-        loaded_customer = Customer.from_dict(customer)                    
-    return loaded_customer                                    # we want the objects and not the dict so we can use the data elsewere
+        loaded_customer = Customer.from_dict(customer)
+        loaded_customers.append(loaded_customer)                    #have to store ech object into a list to return the whole list
+    return loaded_customers                                    # we want the objects and not the dict so we can use the data elsewere
 
                           
