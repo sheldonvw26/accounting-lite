@@ -1,4 +1,5 @@
 import sqlite3
+from customer_model import Customer
 
 connection = sqlite3.connect("accounting.db")
 
@@ -9,8 +10,23 @@ cursor.execute(
     "SELECT * FROM customers"
 )
 
-#gets all rows from the query and returns them as a list/tuple
-customers = cursor.fetchall()  
+#gets all rows from the query and returns them as a list of tuples
+customers_data  = cursor.fetchall()
+
+#stores the list of tuples as a list of objects 
+customers = []
+
+for customer_data in customers_data:
+    customer = Customer(
+        customer_data[0],
+        customer_data[1],
+        customer_data[2],
+        customer_data[3],
+        customer_data[4]
+    )
+    customers.append(customer)
+
+connection.close()
 
 for customer in customers:
-    print(customer)
+    print(customer.name)                      

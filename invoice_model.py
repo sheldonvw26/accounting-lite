@@ -1,3 +1,4 @@
+
 class InvoiceItem:
     def __init__(self, product, quantity):
         self.product = product
@@ -36,7 +37,7 @@ class Invoice:
         return total
 
     def vat(self):
-        vat_total = round(self.calculate_total() * 0.15, 2)
+        vat_total = round(self.subtotaltotal() * 0.15, 2)
         return vat_total
         
 

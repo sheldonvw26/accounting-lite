@@ -1,42 +1,78 @@
+from customer_db import get_customers_db
+from customer_model import Customer
+
+new_customer = Customer( None, "Makro", "987654321", "accounts@makro.co.za", "0117654321" )
+customers = get_customers_db()
+
+
+print(customers)
+print()
+for customer in customers:
+    print(customer.id)
+    print(customer.name)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 #loads the data into the json file
-import json
+#import json
 
 
-products = [
-    {
-    "description": "Shirt",
-    "price": 150.50
-    },
-    {
-    "description": "Beanie",
-    "price": 25.50
-    }
-]
+#products = [
+#    {
+#    "description": "Shirt",
+#    "price": 150.50
+#    },
+#    {
+#    "description": "Beanie",
+#    "price": 25.50
+#    }
+#]
 
-customers = [                                                             #this is a list with dictionaries inside
-    {
-        "name": "Dischem",
-        "vat_number": "123456789",
-        "email": "accounts@dischem.co.za",
-        "phone": "0111234567"
-    },
-    {
-        "name": "Makro",
-        "vat_number": "987654321",
-        "email": "accounts@makro.co.za",
-        "phone": "0119876543"
-    }
-]
+#customers = [                                                             #this is a list with dictionaries inside
+#    {
+#        "name": "Dischem",
+#        "vat_number": "123456789",
+#        "email": "accounts@dischem.co.za",
+#        "phone": "0111234567"
+#    },
+#    {
+#        "name": "Makro",
+#        "vat_number": "987654321",
+#        "email": "accounts@makro.co.za",
+#        "phone": "0119876543"
+#    }
+#]
     
-with open("products.json", "w") as file:
-    json.dump(products, file, indent=4)
+#with open("products.json", "w") as file:
+#    json.dump(products, file, indent=4)
 
-with open("customers.json", "w") as file:
-    json.dump(customers, file, indent=4)
+#with open("customers.json", "w") as file:
+#    json.dump(customers, file, indent=4)
 
 
-with open("customers.json", "r") as file:
-    customer_data = json.load(file)                    #json.load() converts the data to python dictionary and stores it in customer_data
+#with open("customers.json", "r") as file:
+#    customer_data = json.load(file)                    #json.load() converts the data to python dictionary and stores it in customer_data
 
 
 
