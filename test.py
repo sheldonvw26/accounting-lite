@@ -1,22 +1,65 @@
-from products_db import add_product_db, get_products_db, update_product_db, get_product_id, delete_product
-from product_model import Product
+
+from invoice_model import Invoice
+from invoice_db import add_invoice_db, get_invoices_db
+from customers_db import get_customer_by_id
+
+customer = get_customer_by_id(1)
+
+print(customer.id)
+print(customer.name)
 
 
-products = get_products_db()
-product = get_product_id(3)
-
-delete_product(product.id)
-products = get_products_db()
-
-for product in products:
-    print(product.id)
-    print(product.description)
-
+invoice = Invoice(
+    None,
+    "TEST-INV001",
+    customer,
+    "30/12/2026",
+    "paid"
+)
+add_invoice_db(invoice)
 
 
+invoices = get_invoices_db()
+
+for invoice in invoices:
+    print(invoice.id)
+    print(invoice.customer.name)
+    print(invoice.invoice_number)
+    print(invoice.invoice_date)
+    print(invoice.status)
 
 
 
+
+
+
+
+
+
+
+
+
+
+#   ---------------------how to access the products table in db --------------------
+
+#from products_db import add_product_db, get_products_db, update_product_db, get_product_id, delete_product
+#from product_model import Product
+
+
+#products = get_products_db()
+#product = get_product_id(3)
+
+#for the None error --------------
+#if product is not None:
+#    delete_product(product.id)
+
+#else:
+#    print("Product not found not found")
+#products = get_products_db()
+
+#for product in products:
+#    print(product.id)
+#    print(product.description)
 
 
 

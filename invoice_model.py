@@ -11,9 +11,12 @@ class InvoiceItem:
 
 
 class Invoice:
-    def __init__(self, invoice_number, customer):
+    def __init__(self, id= None, invoice_number= "", customer=None,invoice_date="", status=""):
+        self.id = id
         self.invoice_number = invoice_number
         self.customer = customer
+        self.invoice_date = invoice_date
+        self.status = status
         self.items =[]
 
     def add_item(self, item):
@@ -37,7 +40,7 @@ class Invoice:
         return total
 
     def vat(self):
-        vat_total = round(self.subtotaltotal() * 0.15, 2)
+        vat_total = round(self.subtotal() * 0.15, 2)
         return vat_total
         
 

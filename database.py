@@ -2,6 +2,7 @@ import sqlite3
 
 connection = sqlite3.connect("accounting.db")                     #connects to the db file
 
+connection.execute("PRAGMA foreign_keys = ON")                #With foreign keys enabled, this prevents an invoice from referencing a nonexistent customer
 
 cursor = connection.cursor()                                   #writes in the db
 
@@ -16,8 +17,9 @@ phone TEXT)
 
 #saves changes
 connection.commit()
-print("Customers table created successfully")
 
+
+#creates products table
 cursor.execute(
     """CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY AUTOINCREMENT,
     description TEXT,
@@ -26,8 +28,22 @@ cursor.execute(
     """
 )
 
+#creates invoices table
+cursor.execute(
+    """CREATE TABLE IF NOT EXISTS invoices(id INTEGER PRIMARY KEY AUTOINCREMENT,
+    invoice_number TEXT,
+    customer_id INTEGER,
+    invoice_date TEXT,
+    status TEXT,
+    FOREIGN KEY (customer_id) REFERENCES customers(id)                
+    )
+    """
+)
+#FOREIGN KEY (customer id)-We're identifying the column in the invoices table that connects to another table
+#REFERENCES customers(id)-The customer_id value in this invoice refers to the id column in the customers table
+
 connection.commit()
-print("Products table created successfully")
+
 
 #closes db connection
 connection.close()
