@@ -1,18 +1,16 @@
-from customer_db import get_customers_db, get_customer_by_id, update_customer, delete_customer
-from customer_model import Customer
-
-new_customer = Customer( None, "Makro", "987654321", "accounts@makro.co.za", "0117654321" )
-customers = get_customers_db()
-customer = get_customer_by_id(3)
-
-delete_customer(customer.id)                                      #delete customer needs the id to delete 
-customers = get_customers_db()
-
-for customer in customers:
-    print(customer.id)
-    print(customer.name)
+from products_db import add_product_db, get_products_db, update_product_db, get_product_id, delete_product
+from product_model import Product
 
 
+products = get_products_db()
+product = get_product_id(3)
+
+delete_product(product.id)
+products = get_products_db()
+
+for product in products:
+    print(product.id)
+    print(product.description)
 
 
 
@@ -21,6 +19,46 @@ for customer in customers:
 
 
 
+
+
+#products = get_products_db()     
+
+#for product in products:              #how to get all details about products in the prodcuts table
+#    print(product.id)
+#    print(product.description)
+#    print(product.price)
+
+
+
+
+
+#how to create object and store in product tables db
+
+#new_product = Product(
+#    None,
+#    "Shirt",
+#    150.50
+#    )
+#add_product_db(new_product)
+
+
+
+
+#            ---------------how to access the customers table in the db--------------------------
+
+#from customer_db import get_customers_db, get_customer_by_id, update_customer, delete_customer
+#from customer_model import Customer
+
+#new_customer = Customer( None, "Makro", "987654321", "accounts@makro.co.za", "0117654321" )
+#customers = get_customers_db()
+#customer = get_customer_by_id(3)
+
+#delete_customer(customer.id)                                      #delete customer needs the id to delete 
+#customers = get_customers_db()
+
+#for customer in customers:
+#    print(customer.id)
+#    print(customer.name)
 
 
 

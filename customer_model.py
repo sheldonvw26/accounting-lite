@@ -1,5 +1,5 @@
 class Customer:
-    def __init__(self, id=None, name="", vat_number="", email="", phone=""):
+    def __init__(self, id=None, name="", vat_number="", email="", phone=""):          #det id to none for defualt
         self.id = id
         self.name = name
         self.vat_number = vat_number
@@ -20,6 +20,15 @@ class Customer:
 
     def update_email(self,new_email):
         self.email = new_email
+
+    def update_name(self, new_name):
+        self.name = new_name
+
+    def update_vat_number(self, new_vat_number):
+        self.vat_number = new_vat_number
+
+    def update_phone(self,new_phone):
+        self.phone = new_phone
 
     def to_dict(self):                                                                            #customer.to_dict() converts customers objects to dict format
         return{     

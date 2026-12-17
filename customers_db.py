@@ -1,3 +1,4 @@
+#contols the customers table in the db
 import sqlite3
 from customer_model import Customer
 
