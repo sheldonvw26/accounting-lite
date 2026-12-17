@@ -5,7 +5,7 @@ connection = sqlite3.connect("accounting.db")                     #connects to t
 
 cursor = connection.cursor()                                   #writes in the db
 
-#creates customer tabels
+#creates customer tabele
 cursor.execute("""
 CREATE TABLE IF NOT EXISTS customers (id INTEGER PRIMARY KEY AUTOINCREMENT,
 name TEXT,

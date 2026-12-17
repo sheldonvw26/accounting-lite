@@ -1,4 +1,4 @@
-from customer_db import get_customers_db
+from customer_db import get_customers_db, get_customer_by_id
 from customer_model import Customer
 
 new_customer = Customer( None, "Makro", "987654321", "accounts@makro.co.za", "0117654321" )
@@ -10,10 +10,11 @@ print()
 for customer in customers:
     print(customer.id)
     print(customer.name)
+print()
 
-
-
-
+customer = get_customer_by_id(99)
+print(customer.name)
+print(customer.id)
 
 
 

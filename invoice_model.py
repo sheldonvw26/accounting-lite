@@ -52,3 +52,7 @@ class Invoice:
                 f" X{item.quantity} "
                 f" R{item.total():.2f}"
             )
+
+for item in InvoiceItem:
+    invoice_item = item                                                   #shows all the items in invoice1
+    print(item.description)
