@@ -82,3 +82,40 @@ def get_customer_by_id(id):
         customer = None
         connection.close()
         return customer
+
+
+#update a customer in the customers table
+def update_customer(customer):
+
+    connection = sqlite3.connect("accounting.db")
+
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "UPDATE customers SET name = ?, vat_number = ? , email = ?, phone = ?  WHERE id = ?",
+          (
+            customer.name,
+            customer.vat_number,
+            customer.email,
+            customer.phone,
+            customer.id
+           )
+    )
+
+    connection.commit()
+    connection.close()
+
+
+#delete a customer by id from the customers table
+def delete_customer(id):
+
+    connection = sqlite3.connect("accounting.db")
+
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "DELETE FROM customers WHERE id = ?", (id,)                              #DELETE- deletes the enitre row
+    )
+
+    connection.commit()
+    connection.close()

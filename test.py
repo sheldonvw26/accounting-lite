@@ -1,23 +1,55 @@
-from customer_db import get_customers_db, get_customer_by_id
+from customer_db import get_customers_db, get_customer_by_id, update_customer, delete_customer
 from customer_model import Customer
 
 new_customer = Customer( None, "Makro", "987654321", "accounts@makro.co.za", "0117654321" )
 customers = get_customers_db()
+customer = get_customer_by_id(3)
 
+delete_customer(customer.id)                                      #delete customer needs the id to delete 
+customers = get_customers_db()
 
-print(customers)
-print()
 for customer in customers:
     print(customer.id)
     print(customer.name)
-print()
-
-customer = get_customer_by_id(99)
-print(customer.name)
-print(customer.id)
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#print(customers)
+#print()
+#for customer in customers:
+#    print(customer.id)
+#    print(customer.name)
+#print()
+
+#customer = get_customer_by_id(1)
+#print(customer.name)
+#print(customer.id)
+
+
+
+
+
+
+
+#customer.update_email("newemail@dischem.co.za")                    #updates the customer object in python memory
+#update_customer(customer)                                          #updates the new object to the database
+#customer = get_customer_by_id(1)                                   #get the customer from the database again to see if the customer did update in the db
+#print(customer.id)
+#print(customer.email)
 
 
 
