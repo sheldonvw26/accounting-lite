@@ -42,9 +42,7 @@ class Invoice:
     def vat(self):
         vat_total = round(self.subtotal() * 0.15, 2)
         return vat_total
-        
-
-        
+           
 
     def display_items(self):                            #funtion is here and not in invoice items becuase this class knows all the items and invoice item only know about 1 item
 
@@ -55,3 +53,11 @@ class Invoice:
                 f" X{item.quantity} "
                 f" R{item.total():.2f}"
             )
+    def update_invoice_number(self, new_invoice_number):
+        self.invoice_number = new_invoice_number
+
+    def update_invoice_date(self, new_invoice_date):
+        self.invoice_date = new_invoice_date
+
+    def uodate_invoice_status(self, new_invoice_status):
+        self.status = new_invoice_status

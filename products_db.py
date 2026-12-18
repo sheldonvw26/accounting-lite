@@ -94,6 +94,6 @@ def delete_product(id):
     cursor.execute(
         "DELETE FROM products WHERE id = ?", (id,)
     )
-
+    
     connection.commit()
     connection.close()
