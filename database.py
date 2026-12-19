@@ -15,9 +15,6 @@ email TEXT,
 phone TEXT)
 """)
 
-#saves changes
-connection.commit()
-
 
 #creates products table
 cursor.execute(
@@ -28,6 +25,7 @@ cursor.execute(
     """
 )
 
+
 #creates invoices table
 cursor.execute(
     """CREATE TABLE IF NOT EXISTS invoices(id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -35,6 +33,7 @@ cursor.execute(
     customer_id INTEGER,
     invoice_date TEXT,
     status TEXT,
+
     FOREIGN KEY (customer_id) REFERENCES customers(id)                
     )
     """
@@ -42,6 +41,18 @@ cursor.execute(
 #FOREIGN KEY (customer id)-We're identifying the column in the invoices table that connects to another table
 #REFERENCES customers(id)-The customer_id value in this invoice refers to the id column in the customers table
 
+
+cursor.execute(
+    """CREATE TABLE IF NOT EXISTS invoice_items(id INTEGER PRIMARY KEY AUTOINCREMENT,
+    invoice_id INTEGER NOT NULL,
+    product_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL CHECK(quantity > 0),
+    unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents >= 0),
+
+    FOREIGN KEY (invoice_id) REFERENCES invoices(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
+    )"""
+)
 connection.commit()
 
 
