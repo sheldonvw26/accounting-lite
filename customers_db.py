@@ -2,7 +2,7 @@
 import sqlite3
 from customer_model import Customer
 
-#adds a customer onject to the customer table in the db
+#adds a customer object to the customer table in the db
 def add_customer_db(customer):
 
     connection = sqlite3.connect("accounting.db")

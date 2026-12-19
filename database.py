@@ -42,17 +42,19 @@ cursor.execute(
 #REFERENCES customers(id)-The customer_id value in this invoice refers to the id column in the customers table
 
 
+
 cursor.execute(
     """CREATE TABLE IF NOT EXISTS invoice_items(id INTEGER PRIMARY KEY AUTOINCREMENT,
     invoice_id INTEGER NOT NULL,
     product_id INTEGER NOT NULL,
     quantity INTEGER NOT NULL CHECK(quantity > 0),
-    unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents >= 0),
+    unit_price REAL NOT NULL CHECK(unit_price >= 0),
 
     FOREIGN KEY (invoice_id) REFERENCES invoices(id),
     FOREIGN KEY (product_id) REFERENCES products(id)
     )"""
 )
+
 connection.commit()
 
 
