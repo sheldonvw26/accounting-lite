@@ -1,16 +1,16 @@
 
 from invoice_model import Invoice
-from invoice_db import add_invoice_db, get_invoices_db, get_invoice_id, update_invoice
+from invoice_db import add_invoice_db, get_invoices_db, get_invoice_id, update_invoice, cancel_invoice
 from customers_db import get_customer_by_id
 
-invoice = get_invoice_id(1)
+invoice = get_invoice_id(2)
 
-
+print(cancel_invoice(invoice.id))
 #invoice.invoice_number = "INV001"
-invoice.status = "draft"
+#invoice.status = "draft"
 
 
-print(update_invoice(invoice))
+#print(update_invoice(invoice))
 
 
 invoices = get_invoices_db()

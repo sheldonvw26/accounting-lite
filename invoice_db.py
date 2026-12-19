@@ -127,3 +127,39 @@ def update_invoice(invoice):
         
         connection.close()
         return "Invoice can not be edited"
+
+
+def cancel_invoice(invoice_id):
+    connection = sqlite3.connect("accounting.db")
+
+    connection.execute("PRAGMA foreign_keys = ON")
+
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "SELECT status FROM invoices WHERE id = ?",(invoice_id,)
+    )
+    invoice_data = cursor.fetchone()
+
+    if invoice_data is None:
+        connection.close()
+        return "Invoice does not exist"
+
+    else:
+        invoice_status = invoice_data[0]
+
+
+    if invoice_status == "draft":
+        cursor.execute(
+            "UPDATE invoices SET status = ? WHERE id = ?", ("cancelled", invoice_id)
+        )
+        
+        connection.commit()
+        connection.close()
+
+        return "Invoice cancelled"
+
+    else:
+        connection.close()
+
+        return "Cancellation rejected"
