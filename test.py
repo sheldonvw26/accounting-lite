@@ -1,25 +1,23 @@
 
-from invoice_model import Invoice
-from invoice_db import add_invoice_db, get_invoices_db, get_invoice_id, update_invoice, cancel_invoice
-from customers_db import get_customer_by_id
+from invoice_model import InvoiceItem 
+from invoice_items_db import add_invoice_item
+from invoice_db import get_invoice_id
+from products_db import get_product_id
 
-invoice = get_invoice_id(2)
+invoice = get_invoice_id(1)
+product = get_product_id(2)
+total_units = 5
 
-print(cancel_invoice(invoice.id))
-#invoice.invoice_number = "INV001"
-#invoice.status = "draft"
-
-
-#print(update_invoice(invoice))
+print(invoice.id)
+print(product.id)
 
 
-invoices = get_invoices_db()
+invoice_item = InvoiceItem(
+    None,
+    invoice,
+    product,
+    total_units
+)
+add_invoice_item(invoice, invoice_item)
 
-for invoice in invoices:
-    print(invoice.id)
-    print(invoice.invoice_number)                            
-    print(invoice.customer.id)
-    print(invoice.invoice_date)
-    print(invoice.status)
-    print("_____________")
-
+print(invoice_item.id)

@@ -1,7 +1,8 @@
 
 class InvoiceItem:
-    def __init__(self, id=None, product=None, quantity=0):
+    def __init__(self, id=None, invoice=None, product=None, quantity=0):
         self.id = id
+        self.invoice = invoice
         self.product = product
         self.quantity = quantity
         self.price = product.price
