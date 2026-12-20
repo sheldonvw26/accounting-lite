@@ -73,7 +73,8 @@ def get_invoice_items(invoice):
             item_data[0],
             invoice_id,
             product_id,
-            item_data[3]  
+            item_data[3],
+            item_data[4]  
         )
         items.append(item)
 
