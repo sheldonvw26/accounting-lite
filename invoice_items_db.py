@@ -23,25 +23,39 @@ def add_invoice_item(invoice, invoice_item):
 
     
     if invoice_id is not None and invoice_id[4] == "draft":
-
+        
         if product_id is not None:
-            cursor.execute(
-                "INSERT INTO invoice_items(invoice_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)",
-                (
-                    invoice.id,
-                    invoice_item.product.id,
-                    invoice_item.quantity,
-                    invoice_item.price 
-                ) 
-            )
 
-            invoice_item.id = cursor.lastrowid
-            connection.commit()
-            connection.close()
-            return "Items Added"
+            if invoice_item.price > 0 :
+
+                if invoice_item.quantity > 0:
+
+                    cursor.execute(
+                        "INSERT INTO invoice_items(invoice_id, product_id, quantity, unit_price) VALUES (?, ?, ?, ?)",
+                        (
+                            invoice.id,
+                            invoice_item.product.id,
+                            invoice_item.quantity,
+                            invoice_item.price 
+                        ) 
+                    )
+
+                    invoice_item.id = cursor.lastrowid
+                    connection.commit()
+                    connection.close()
+                    return "Items Added"
+                
+                else:
+                    connection.close()
+                    return "quantity must be more than 0 items"
+                
+            else:
+                connection.close()
+                return "price must be a positive value"
+            
         else:
             connection.close()
-            return "product does not exist"
+            return "product does not exist"        
         
     elif invoice_id is None:
         connection.close()

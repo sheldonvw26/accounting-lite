@@ -1,11 +1,11 @@
 
 class InvoiceItem:
-    def __init__(self, id=None, invoice=None, product=None, quantity=0):
+    def __init__(self, id=None, invoice=None, product=None, quantity=0, price=0):
         self.id = id
         self.invoice = invoice
         self.product = product
         self.quantity = quantity
-        self.price = product.price
+        self.price = price
        
 
     def total(self):                                           #returns the total of 1 item in the invoice
