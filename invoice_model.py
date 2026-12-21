@@ -8,9 +8,9 @@ class InvoiceItem:
         self.price = price
        
 
-    def total(self):                                           #returns the total of 1 item in the invoice
-        return self.quantity * self.product.price
-
+    def get_total(self):
+        total = round(self.quantity * self.price, 2)
+        return total
 
 
 class Invoice:
@@ -33,13 +33,17 @@ class Invoice:
         print()
         print(f"Invoice subtotal: R{self.subtotal():.2f}")
         print(f"VAT: R{self.vat():.2f}")
-        print(f"Grand total: R{self.vat() + self.subtotal():.2f}")
+        print(f"Grand total: R{self.get_grand_total()}")
 
+
+    def get_grand_total(self):
+        grand_total = round(self.vat() + self.subtotal(), 2)
+        return grand_total
 
     def subtotal(self):                             #returns the total of all the items in the invoice
         total = 0
         for item in self.items:
-            total += item.total()
+            total += item.get_total()
         return total
 
     def vat(self):
@@ -54,7 +58,7 @@ class Invoice:
                 
                 f"{item.product.description}: "
                 f" X{item.quantity} "
-                f" R{item.total():.2f}"
+                f" R{item.get_total():.2f}"
             )
     def update_invoice_number(self, new_invoice_number):
         self.invoice_number = new_invoice_number
@@ -64,3 +68,6 @@ class Invoice:
 
     def uodate_invoice_status(self, new_invoice_status):
         self.status = new_invoice_status
+
+
+
