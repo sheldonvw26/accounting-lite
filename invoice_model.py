@@ -21,9 +21,15 @@ class Invoice:
         self.invoice_date = invoice_date
         self.status = status
         self.items =[]
-
+#can improve so 2 new items cant be added with id = None
     def add_item(self, item):
-        self.items.append(item)
+        for invoice_item in self.items:
+            if item.id == invoice_item.id:
+                return "item already exisit"
+
+        else:
+            self.items.append(item)
+            return "item added"
 
     def display_invoice(self):
         print(f"Invoice number: {self.invoice_number}")
