@@ -10,16 +10,11 @@ product = get_product_id(1)
 
 invoice_items = get_invoice_items(invoice)
 
-invoices = get_invoices_db()
-#how to add onject items to the invoice class 
+for item in invoice_items:
+    print(item.id)
+    print(item.invoice.id)
+print("-------------")
 for item in invoice_items:
     print(invoice.add_item(item))
 
-print("________________")
 invoice.display_invoice()
-
-invoice_items2 = get_invoice_items(invoice)
-for item in invoice_items2:
-    print(invoice.add_item(item))
-print("-------------")
-invoice.display_invoice()     

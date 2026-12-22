@@ -1,6 +1,5 @@
 import sqlite3
 from invoice_model import InvoiceItem
-from invoice_db import get_invoice_id
 from products_db import get_product_id
 
 def add_invoice_item(invoice, invoice_item):
@@ -80,12 +79,11 @@ def get_invoice_items(invoice):
     items = []
 
     for item_data in items_data:
-        invoice_id = get_invoice_id(item_data[1])
         product_id = get_product_id(item_data[2])
 
         item = InvoiceItem(
             item_data[0],
-            invoice_id,
+            invoice,
             product_id,
             item_data[3],
             item_data[4]  
