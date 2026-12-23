@@ -6,6 +6,10 @@ app = Flask(__name__)
 def home():
     return render_template("index.html")
 
+@app.route("/customers")
+def customers():
+    return render_template("customers.html")
+
 if __name__ == "__main__":
     app.run()
     
