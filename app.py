@@ -10,6 +10,10 @@ def home():
 def customers():
     return render_template("customers.html")
 
+@app.route("/customer/add")
+def add_customer():
+    return render_template("add_customer.html")
+
 if __name__ == "__main__":
     app.run()
     
