@@ -55,14 +55,14 @@ def get_customers_db():
     return customers
 
 #gets a customer by id in the customers table
-def get_customer_by_id(id):
+def get_customer_by_id(customer_id):
 
     connection = sqlite3.connect("accounting.db")
 
     cursor = connection.cursor()
 
     cursor.execute(
-        "SELECT * FROM customers WHERE id = ?", (id,)            #id,- have to add a , if its a single item in a tuple
+        "SELECT * FROM customers WHERE id = ?", (customer_id,)            #id,- have to add a , if its a single item in a tuple
     )
     #store the single tuple as an object
     customer_data = cursor.fetchone()                             #returns none if the id does not exists

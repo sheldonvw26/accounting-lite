@@ -34,12 +34,10 @@
                 <p>Manage your business customers</p>
             </div>
     
-            <button class="add-customer">
-                <a href="/customer/add" class="add-customer">
-                    + Add Customer
-                </a>
-
-            </button>
+            <a href="/customers/add" class="add-customer">
+                + Add Customer
+            </a>
+            
         </div>
 
         <div class="customer-table">
@@ -47,21 +45,33 @@
                 <thead>
                     <tr>
                         <th>Customer Name</th>
+                        <th>Invoice Number</th>
                         <th>Email</th>
                         <th>Telephone</th>
-                        <th>Customer Type</th>
                         <th>Actions</th>
                     </tr>
                 </thead>
 
                 <tbody>
+                    
+                    {% for customer in customers %}
+
                     <tr>
-                        <td>John Smith</td>
-                        <td>john@email.com</td>
-                        <td>0821234567</td>
-                        <td>Business</td>
-                        <td>edit/delete</td>
+                        <td>{{ customer.name }}</td>
+                        <td>{{ customer.vat_number }}</td>
+                        <td>{{ customer.email }}</td>
+                        <td>{{ customer.phone }}</td>
+                        <td>Coming soon</td>
                     </tr>
+
+                    {% else %}
+
+                    <tr>
+                        <td colspan="5">No customers found.</td>
+                    </tr>
+
+                    {% endfor %}
+
                 </tbody>
 
             </table>

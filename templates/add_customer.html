@@ -15,8 +15,8 @@
         <h2>Accounting-Lite</h2>
 
         <nav>
-            <a href="/" class="active">Dashboard</a>
-            <a href="/customers">Customers</a>
+            <a href="/">Dashboard</a>
+            <a href="/customers" class="active">Customers</a>
             <a href="#">Sales</a>
             <a href="#">Products</a>
             <a href="#">Purchases</a>
@@ -30,12 +30,41 @@
     <div class="main-content">
 
         <div class="page-header">
+
             <div>
                 <h1>Add customer</h1>
                 <p>Enter the customer's information below</p>
             </div>
-        </div>
 
+            <a href="/customers" class="back">
+                Back
+            </a>
+
+        </div>
+            
+
+        <div class="customer-form"> 
+
+            <form method="POST">
+                <label for="customer_name">Customer Name</label>
+                <input type="text" id="customer_name" name="name">
+
+                <label for="vat_number">VAT number</label>
+                <input type="text" id="vat_number" name="vat_number">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+
+                <label for="phone_number">Phone Number</label>
+                <input type="tel" id="phone_number" name="phone">
+
+                <button type="submit" class="add-customer">
+                    Save Customer
+                </button>
+
+            </form>
+
+        </div>
 
     </div>
 
