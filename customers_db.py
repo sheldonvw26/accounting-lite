@@ -108,15 +108,25 @@ def update_customer(customer):
 
 
 #delete a customer by id from the customers table
-def delete_customer(id):
+def delete_customer(customer_id):
 
     connection = sqlite3.connect("accounting.db")
+    connection.execute("PRAGMA foreign_keys = ON")
 
-    cursor = connection.cursor()
+    try:                                                   #attemts the delete
+        cursor = connection.cursor()
 
-    cursor.execute(
-        "DELETE FROM customers WHERE id = ?", (id,)                              #DELETE- deletes the enitre row
-    )
+        cursor.execute(
+            "DELETE FROM customers WHERE id = ?", (customer_id,)
+        )
 
-    connection.commit()
-    connection.close()
+        connection.commit()
+
+        return cursor.rowcount == 1                       # checks if the customer was deleted
+
+    except sqlite3.IntegrityError:                              #handles the customers that has invoice numbers
+        connection.rollback()                                   #cancels the failed transaction
+        return False
+
+    finally:
+        connection.close()
