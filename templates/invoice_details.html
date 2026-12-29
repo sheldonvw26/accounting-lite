@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Invoice {{ invoice.invoice_number }}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>Accounting-Lite</h2>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/invoices" class="active">Sales</a>
+            <a href="/products">Products</a>
+            <a href="#">Purchases</a>
+            <a href="#">Banking</a>
+            <a href="#">Reports</a>
+            <a href="#">Settings</a>
+        </nav>
+
+    </div>
+
+
+    <div class="main-content">
+
+        <div class="invoice-toolbar">
+
+            <a href="/invoices" class="back">
+                Back to Invoices
+            </a>
+
+            <button class="print-invoice" type="button" onclick="window.print()">
+                Print Invoice
+            </button>
+
+        </div>
+
+
+        <div class="invoice-document">
+
+            <!-- Invoice Header -->
+
+            <div class="invoice-heading">
+
+                <div class="business-details">
+
+                    <div class="business-logo">
+                        AL
+                    </div>
+
+                    <div>
+                        <h1>Accounting-Lite</h1>
+                        <p>Your Business Name</p>
+                    </div>
+
+                </div>
+
+
+                <div class="invoice-reference">
+
+                    <span>INVOICE</span>
+
+                    <h2>{{ invoice.invoice_number }}</h2>
+
+                    <div class="status-badge status-{{ invoice.status|lower }}">
+                        {{ invoice.status|title }}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr class="invoice-divider">
+
+
+            <!-- Customer and Business Details -->
+
+            <div class="invoice-parties">
+
+                <div class="party-details">
+
+                    <span class="section-label">FROM</span>
+
+                    <h3>Your Business Name</h3>
+
+                    <p>Business Address</p>
+                    <p>Telephone Number</p>
+                    <p>Email Address</p>
+                    <p>VAT Number</p>
+
+                </div>
+
+
+                <div class="party-details">
+
+                    <span class="section-label">BILL TO</span>
+
+                    <h3>{{ invoice.customer.name }}</h3>
+
+                    {% if invoice.customer.vat_number %}
+                        <p>VAT Number: {{ invoice.customer.vat_number }}</p>
+                    {% endif %}
+
+                    <p>{{ invoice.customer.email }}</p>
+
+                    <p>{{ invoice.customer.phone }}</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Invoice Information -->
+
+            <div class="invoice-information">
+
+                <div>
+                    <span>Invoice Number</span>
+                    <strong>{{ invoice.invoice_number }}</strong>
+                </div>
+
+                <div>
+                    <span>Invoice Date</span>
+                    <strong>{{ invoice.invoice_date }}</strong>
+                </div>
+
+                <div>
+                    <span>Payment Status</span>
+                    <strong>{{ invoice.status|title }}</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Invoice Items -->
+
+            <div class="invoice-items">
+
+                <h3>Invoice Items</h3>
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Description</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in invoice.items %}
+
+                        <tr>
+
+                            <td>{{ item.product.description }}</td>
+
+                            <td>{{ item.quantity }}</td>
+
+                            <td>R{{ "%.2f"|format(item.price) }}</td>
+
+                            <td>R{{ "%.2f"|format(item.get_total()) }}</td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+                            <td colspan="4" class="empty-items">
+                                No products have been added to this invoice yet.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Invoice Totals -->
+
+            <div class="invoice-totals">
+
+                <div class="totals-card">
+
+                    <div class="total-row">
+
+                        <span>Subtotal</span>
+
+                        <strong>
+                            R{{ "%.2f"|format(invoice.subtotal()) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="total-row">
+
+                        <span>VAT (15%)</span>
+
+                        <strong>
+                            R{{ "%.2f"|format(invoice.vat()) }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="grand-total">
+
+                        <span>Grand Total</span>
+
+                        <strong>
+                            R{{ "%.2f"|format(invoice.get_grand_total()) }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Footer -->
+
+            <div class="invoice-footer">
+
+                <h3>Thank you for your business!</h3>
+
+                <p>We appreciate your support.</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

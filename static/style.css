@@ -368,8 +368,432 @@ body {
     background-color: #29466f;
 }
 
+/* -----------------------------------------------------------------------------Invoice customer from  dropdown -----------------------------------------------------------------*/
+
+.customer-form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    background-color: white;
+    color: #263238;
+    cursor: pointer;
+}
+
+.customer-form select:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+/* ==========================================================================
+   INVOICE DISPLAY
+   ========================================================================== */
+
+.invoice-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.print-invoice {
+    background-color: #172b4d;
+    color: white;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.print-invoice:hover {
+    background-color: #29466f;
+}
 
 
+/* ==========================================================================
+   INVOICE DOCUMENT
+   ========================================================================== */
+
+.invoice-document {
+    background-color: white;
+    max-width: 1100px;
+    margin: auto;
+    padding: 45px;
+    border-radius: 10px;
+    border: 1px solid #dce2e9;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+
+/* ==========================================================================
+   INVOICE HEADING
+   ========================================================================== */
+
+.invoice-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.business-details {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.business-logo {
+    width: 55px;
+    height: 55px;
+    background-color: #172b4d;
+    color: white;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.business-details h1 {
+    color: #172b4d;
+    font-size: 23px;
+    margin: 0 0 5px 0;
+}
+
+.business-details p {
+    color: #64748b;
+    margin: 0;
+    font-size: 13px;
+}
+
+.invoice-reference {
+    text-align: right;
+}
+
+.invoice-reference span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.invoice-reference h2 {
+    color: #172b4d;
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+
+/* ==========================================================================
+   INVOICE STATUS
+   ========================================================================== */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-draft {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.status-paid {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-cancelled {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* ==========================================================================
+   DIVIDER
+   ========================================================================== */
+
+.invoice-divider {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 30px 0;
+}
+
+
+/* ==========================================================================
+   CUSTOMER AND BUSINESS INFORMATION
+   ========================================================================== */
+
+.invoice-parties {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.section-label {
+    display: block;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.party-details h3 {
+    color: #172b4d;
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.party-details p {
+    color: #64748b;
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+
+/* ==========================================================================
+   INVOICE INFORMATION
+   ========================================================================== */
+
+.invoice-information {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 35px;
+}
+
+.invoice-information div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.invoice-information span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.invoice-information strong {
+    color: #172b4d;
+    font-size: 14px;
+}
+
+
+/* ==========================================================================
+   INVOICE ITEMS TABLE
+   ========================================================================== */
+
+.invoice-items h3 {
+    color: #172b4d;
+    font-size: 17px;
+    margin-bottom: 18px;
+}
+
+.invoice-items table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.invoice-items th {
+    background-color: #172b4d;
+    color: white;
+    text-align: left;
+    padding: 15px;
+    font-size: 13px;
+}
+
+.invoice-items td {
+    padding: 16px 15px;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.invoice-items tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+.invoice-items th:nth-child(n+2),
+.invoice-items td:nth-child(n+2) {
+    text-align: right;
+}
+
+.empty-items {
+    text-align: center !important;
+    padding: 30px !important;
+    color: #94a3b8 !important;
+}
+
+
+/* ==========================================================================
+   INVOICE TOTALS
+   ========================================================================== */
+
+.invoice-totals {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 30px;
+}
+
+.totals-card {
+    width: 330px;
+}
+
+.total-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    color: #64748b;
+    font-size: 14px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.total-row strong {
+    color: #172b4d;
+}
+
+.grand-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding: 18px;
+    background-color: #172b4d;
+    color: white;
+    border-radius: 7px;
+}
+
+.grand-total span {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.grand-total strong {
+    font-size: 20px;
+}
+
+
+/* ==========================================================================
+   INVOICE FOOTER
+   ========================================================================== */
+
+.invoice-footer {
+    border-top: 1px solid #e2e8f0;
+    margin-top: 50px;
+    padding-top: 25px;
+    text-align: center;
+}
+
+.invoice-footer h3 {
+    color: #172b4d;
+    font-size: 16px;
+}
+
+.invoice-footer p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+
+@media (max-width: 800px) {
+
+    .invoice-document {
+        padding: 25px;
+    }
+
+    .invoice-parties {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .invoice-information {
+        grid-template-columns: 1fr;
+    }
+
+    .invoice-heading {
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .invoice-items {
+        overflow-x: auto;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .invoice-document {
+        padding: 15px;
+    }
+
+    .invoice-heading {
+        flex-direction: column;
+    }
+
+    .invoice-reference {
+        text-align: left;
+    }
+
+}
+
+
+/* ==========================================================================
+   PRINT INVOICE
+   ========================================================================== */
+
+@media print {
+
+    body {
+        background-color: white;
+    }
+
+    .sidebar,
+    .invoice-toolbar {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .invoice-document {
+        max-width: none;
+        margin: 0;
+        padding: 10mm;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .invoice-items tr {
+        break-inside: avoid;
+    }
+
+    .invoice-footer {
+        break-inside: avoid;
+    }
+
+}
 /*-------------------------------------------------------------------------------------- Success notification------------------------------------------------------------------------------ */
 
 .success-message {
