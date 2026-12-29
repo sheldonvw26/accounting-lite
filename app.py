@@ -13,7 +13,7 @@ def home():
 @app.route("/customers")    
 def customers():
     customers = get_customers_db()
-    return render_template("customers.html", customers=customers)
+    return render_template("customers.html", customers=customers, status=request.args.get("status"))
 
 
 @app.route("/customers/add",methods=["GET", "POST"])
