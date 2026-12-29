@@ -3,7 +3,8 @@ from customer_model import Customer
 from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
 from product_model import Product
 from products_db import get_products_db, add_product_db, get_product_id, update_product_db, delete_product
-from invoice_db import get_invoices_db
+from invoice_model import Invoice
+from invoice_db import get_invoices_db, add_invoice_db, get_next_invoice_number
 
 app = Flask(__name__)
 
@@ -147,10 +148,31 @@ def invoices():
     return render_template("invoices.html", invoices=invoices )
 
 
-@app.route("/invoices/add")
+@app.route("/invoices/add", methods=["GET", "POST"])
 def add_invoice():
     
     customers = get_customers_db()
+    
+    if request.method == "POST":
+
+        customer_id = int(request.form.get("customer_id"))
+        invoice_date = request.form.get("invoice_date")
+
+        customer = get_customer_by_id(customer_id)
+
+        if customer is None:
+            return f"Customer not found", 404
+        
+        new_invoice_num = get_next_invoice_number()
+
+        invoice = Invoice(
+            invoice_number = new_invoice_num,
+            customer = customer,
+            invoice_date = invoice_date,
+            status = "draft"
+        )
+        add_invoice_db(invoice)
+        return redirect(url_for("invoices"))
 
     return render_template("add_invoice.html", customers=customers)
 
