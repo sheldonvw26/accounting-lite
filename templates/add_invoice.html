@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting-Lite</title>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>Accounting-Lite</h2>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customers">Customers</a>
+            <a href="/invoices" class="active">Sales</a>
+            <a href="/products">Products</a>
+            <a href="#">Purchases</a>
+            <a href="#">Banking</a>
+            <a href="#">Reports</a>
+            <a href="#">Settings</a>
+        </nav>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Create Invoice</h1>
+                <p>Customer Details</p>
+            </div>
+
+            <a href="/invoices" class="back">
+                Back
+            </a>
+
+        </div>
+            
+
+        <div class="customer-form"> 
+
+            <form method="POST">
+
+                <label for="customer_id">Customer Name</label>
+                <select  id="customer_id" name="customer_id" required>
+                    
+                    {% for customer in customers %}
+                        <option value="{{ customer.id }}">{{ customer.name }}</option>
+                    {% endfor %}
+
+                </select>
+
+                <label for="invoice_date">Date</label>
+                <input type="date" id="invoice_date" name="invoice_date" required>
+
+
+
+                <button type="submit" class="add-invoice">
+                    Save Invoice
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

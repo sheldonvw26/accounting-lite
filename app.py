@@ -142,9 +142,18 @@ def remove_product(product_id):
 
 @app.route("/invoices")  
 def invoices():
-    
+
     invoices = get_invoices_db()
     return render_template("invoices.html", invoices=invoices )
+
+
+@app.route("/invoices/add")
+def add_invoice():
+    
+    customers = get_customers_db()
+
+    return render_template("add_invoice.html", customers=customers)
+
 
 if __name__ == "__main__":
     app.run() 
