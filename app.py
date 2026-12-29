@@ -1,7 +1,8 @@
 from flask import Flask, render_template, request, redirect, url_for
 from customer_model import Customer
 from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
-from products_db import get_products_db
+from product_model import Product
+from products_db import get_products_db, add_product_db
 
 
 app = Flask(__name__)
@@ -82,6 +83,25 @@ def remove_customer(customer_id):
 def products():
     products = get_products_db()
     return render_template("products.html", products=products)
+
+@app.route("/products/add", methods=["GET", "POST"])
+def add_product():
+
+    if request.method == "POST":
+
+        description = request.form.get("description")
+        price = request.form.get("price")
+
+        product = Product(
+            description = description,
+            price = price
+        )
+        add_product_db(product)
+
+        return redirect(url_for("products"))
+    
+    return render_template("add_product.html")
+
 
 if __name__ == "__main__":
     app.run() 
