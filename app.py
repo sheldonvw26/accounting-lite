@@ -1,6 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for
 from customer_model import Customer
-from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id
+from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
 
 
 app = Flask(__name__)
@@ -64,11 +64,15 @@ def edit_customer(customer_id):
     return render_template("edit_customer.html", customer=customer)
 
     
-    
-    
+@app.route("/customers/delete/<int:customer_id>", methods=["POST"])
+def remove_customer(customer_id):
+    deleted = delete_customer(customer_id)
 
+    if deleted:
+        return redirect(url_for("customers", status="deleted"))
+    
+    return redirect(url_for("customers", status="blocked"))
 
 if __name__ == "__main__":
     app.run()
     
-   
