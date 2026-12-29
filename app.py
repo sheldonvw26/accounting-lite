@@ -1,16 +1,20 @@
 from flask import Flask, render_template, request, redirect, url_for
 from customer_model import Customer
-from customers_db import add_customer_db, get_customers_db
+from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id
+
+
 app = Flask(__name__)
 
 @app.route("/")
 def home():
     return render_template("index.html")
 
+
 @app.route("/customers")    
 def customers():
     customers = get_customers_db()
     return render_template("customers.html", customers=customers)
+
 
 @app.route("/customers/add",methods=["GET", "POST"])
 def add_customer():
@@ -33,6 +37,36 @@ def add_customer():
         return redirect(url_for("customers"))
     
     return render_template("add_customer.html")
+
+
+@app.route("/customers/edit/<int:customer_id>",methods=["GET", "POST"])
+def edit_customer(customer_id):
+    customer = get_customer_by_id(customer_id)
+
+    if customer is None:
+        return "customer not found", 404
+
+    if request.method == "POST":
+        name = request.form.get("name")
+        vat_number = request.form.get("vat_number")
+        email = request.form.get("email")
+        phone = request.form.get("phone") 
+
+        customer.name = name
+        customer.vat_number = vat_number
+        customer.email = email
+        customer.phone = phone   
+
+        update_customer(customer)
+
+        return redirect(url_for("customers"))    
+
+    return render_template("edit_customer.html", customer=customer)
+
+    
+    
+    
+
 
 if __name__ == "__main__":
     app.run()

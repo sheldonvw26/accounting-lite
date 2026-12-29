@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accounting-Lite</title>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>Accounting-Lite</h2>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/customers" class="active">Customers</a>
+            <a href="#">Sales</a>
+            <a href="#">Products</a>
+            <a href="#">Purchases</a>
+            <a href="#">Banking</a>
+            <a href="#">Reports</a>
+            <a href="#">Settings</a>
+        </nav>
+
+    </div>
+
+    <div class="main-content">
+
+        <div class="page-header">
+
+            <div>
+                <h1>Edit Customer</h1>
+                <p>Update the customer's information below</p>
+            </div>
+
+            <a href="/customers" class="back">
+                Back
+            </a>
+
+        </div>
+            
+
+        <div class="customer-form"> 
+
+            <form method="POST">
+                <label for="customer_name">Customer Name</label>
+                <input type="text" id="customer_name" name="name" value="{{customer.name}}">
+
+                <label for="vat_number">VAT number</label>
+                <input type="text" id="vat_number" name="vat_number" value="{{customer.vat_number}}">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="{{customer.email}}">
+
+                <label for="phone_number">Phone Number</label>
+                <input type="tel" id="phone_number" name="phone" value="{{customer.phone}}">
+
+                <button type="submit" class="add-customer">
+                    Save Customer
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -61,7 +61,11 @@
                         <td>{{ customer.vat_number }}</td>
                         <td>{{ customer.email }}</td>
                         <td>{{ customer.phone }}</td>
-                        <td>Coming soon</td>
+                        <td>
+                            <a href="{{ url_for('edit_customer', customer_id=customer.id) }}">
+                                    Edit
+                            </a>
+                        </td>
                     </tr>
 
                     {% else %}

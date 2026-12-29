@@ -8,4 +8,5 @@ from customers_db import get_customer_by_id, add_customer_db, get_customers_db
 customers = get_customers_db()
 
 for customer in customers:
+    print(customer.id)
     print(customer.name)
