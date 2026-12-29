@@ -3,7 +3,7 @@ from customer_model import Customer
 from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
 from product_model import Product
 from products_db import get_products_db, add_product_db, get_product_id, update_product_db, delete_product
-
+from invoice_db import get_invoices_db
 
 app = Flask(__name__)
 
@@ -138,7 +138,13 @@ def remove_product(product_id):
     
     return redirect(url_for("products", status="blocked"))
 
+#------------------------------------------------------------------------------Invoice routes-------------------------------------------------------------------------------------
+
+@app.route("/invoices")  
+def invoices():
     
+    invoices = get_invoices_db()
+    return render_template("invoices.html", invoices=invoices )
 
 if __name__ == "__main__":
     app.run() 

@@ -316,6 +316,60 @@ body {
     background-color: #29466f;
 }
 
+/*------------------------------------------------------------------------------------ invoice table---------------------------------------------------------------------------- */
+.invoices-table {
+    background-color: white;
+    border-radius: 8px;
+    border: 1px solid #dce2e9;
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.invoices-table table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.invoices-table th {
+    background-color: #f4f6f9;
+    color: #475569;
+    text-align: left;
+    padding: 16px;
+    font-size: 14px;
+}
+
+.invoices-table td {
+    padding: 16px;
+    border-top: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+.invoices-table tbody tr:hover {
+    background-color: #f4f7fb;
+}
+
+.invoices-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/*---------------------------------------------------------------------------------------- add invoice table button----------------------------------------------------------------------------- */
+.add-invoice {
+    background-color: #172b4d;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.add-invoice:hover {
+    background-color: #29466f;
+}
+
+
+
 /*-------------------------------------------------------------------------------------- Success notification------------------------------------------------------------------------------ */
 
 .success-message {
