@@ -163,3 +163,33 @@ def cancel_invoice(invoice_id):
         connection.close()
 
         return "Cancellation rejected"
+
+#genarates the next available invoice number and cant be duolicates
+def get_next_invoice_number():
+
+    connection = sqlite3.connect("accounting.db")
+
+    try:
+        cursor = connection.cursor()
+
+        cursor.execute(
+            "SELECT invoice_number FROM invoices"
+        )
+
+        invoices_data = cursor.fetchall()
+
+        invoice_ids = []
+
+        for invoice_data in invoices_data:
+            invoice_number = invoice_data[0]
+
+            number = int(invoice_number[3:])
+
+            invoice_ids.append(number)
+
+        next_number = max(invoice_ids, default=0) + 1
+
+        return f"INV{next_number:03d}"
+
+    finally:
+        connection.close()
