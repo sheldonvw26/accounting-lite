@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for
 from customer_model import Customer
 from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
 from product_model import Product
-from products_db import get_products_db, add_product_db, get_product_id, update_product_db
+from products_db import get_products_db, add_product_db, get_product_id, update_product_db, delete_product
 
 
 app = Flask(__name__)
@@ -10,12 +10,15 @@ app = Flask(__name__)
 #---------------------------------------------------------------------------------HOME PAGE-------------------------------------------------------------------------------
 @app.route("/")
 def home():
+
     return render_template("index.html")
 
 #---------------------------------------------------------------------------------ALL CUSTOMER ROUTES---------------------------------------------------------------------
 @app.route("/customers")    
 def customers():
+
     customers = get_customers_db()
+
     return render_template("customers.html", customers=customers, status=request.args.get("status"))
 
 
@@ -44,6 +47,7 @@ def add_customer():
 
 @app.route("/customers/edit/<int:customer_id>",methods=["GET", "POST"])
 def edit_customer(customer_id):
+
     customer = get_customer_by_id(customer_id)
 
     if customer is None:
@@ -69,6 +73,7 @@ def edit_customer(customer_id):
     
 @app.route("/customers/delete/<int:customer_id>", methods=["POST"])
 def remove_customer(customer_id):
+
     deleted = delete_customer(customer_id)
 
     if deleted:
@@ -82,7 +87,7 @@ def remove_customer(customer_id):
 @app.route("/products")
 def products():
     products = get_products_db()
-    return render_template("products.html", products=products)
+    return render_template("products.html", products=products, status=request.args.get("status"))
 
 
 @app.route("/products/add", methods=["GET", "POST"])
@@ -122,6 +127,18 @@ def edit_product(product_id):
 
     return render_template("edit_product.html", product=product)
 
+
+@app.route("/products/delete/<int:product_id>", methods=["POST"])
+def remove_product(product_id):
+
+    deleted = delete_product(product_id)
+
+    if deleted:
+        return redirect(url_for("products", status="deleted"))
+    
+    return redirect(url_for("products", status="blocked"))
+
+    
 
 if __name__ == "__main__":
     app.run() 
