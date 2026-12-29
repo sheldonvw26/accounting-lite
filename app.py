@@ -5,6 +5,7 @@ from customers_db import add_customer_db, get_customers_db, update_customer, get
 
 app = Flask(__name__)
 
+#ALL CUSTOMER ROUTES
 @app.route("/")
 def home():
     return render_template("index.html")
@@ -72,6 +73,7 @@ def remove_customer(customer_id):
         return redirect(url_for("customers", status="deleted"))
     
     return redirect(url_for("customers", status="blocked"))
+
 
 if __name__ == "__main__":
     app.run()

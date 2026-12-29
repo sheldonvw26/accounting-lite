@@ -68,8 +68,8 @@ def get_product_id(id):
 
 
 def update_product_db(product):
-    connection = sqlite3.connect("accounting.db")
 
+    connection = sqlite3.connect("accounting.db")
     cursor = connection.cursor()
 
     cursor.execute(
@@ -86,14 +86,24 @@ def update_product_db(product):
     connection.close()
 
 
-def delete_product(id):
+def delete_product(product_id):
+
     connection = sqlite3.connect("accounting.db")
+    connection.execute("PRAGMA foreign_keys = ON")
 
-    cursor = connection.cursor()
+    try:
+        cursor = connection.cursor()
 
-    cursor.execute(
-        "DELETE FROM products WHERE id = ?", (id,)
-    )
+        cursor.execute(
+            "DELETE FROM products WHERE id = ?", (product_id,)
+        )
+        
+        connection.commit()
+        return cursor.rowcount == 1
     
-    connection.commit()
-    connection.close()
+    except sqlite3.IntegrityError:                              
+        connection.rollback()                                   
+        return False
+
+    finally:
+        connection.close()
