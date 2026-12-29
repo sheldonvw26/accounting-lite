@@ -1,16 +1,17 @@
 from flask import Flask, render_template, request, redirect, url_for
 from customer_model import Customer
 from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
+from products_db import get_products_db
 
 
 app = Flask(__name__)
 
-#ALL CUSTOMER ROUTES
+#---------------------------------------------------------------------------------HOME PAGE-------------------------------------------------------------------------------
 @app.route("/")
 def home():
     return render_template("index.html")
 
-
+#---------------------------------------------------------------------------------ALL CUSTOMER ROUTES---------------------------------------------------------------------
 @app.route("/customers")    
 def customers():
     customers = get_customers_db()
@@ -75,6 +76,13 @@ def remove_customer(customer_id):
     return redirect(url_for("customers", status="blocked"))
 
 
+
+#---------------------------------------------------------------------ALL PRODUCT ROUTES---------------------------------------------------------------------------------
+@app.route("/products")
+def products():
+    products = get_products_db()
+    return render_template("products.html", products=products)
+
 if __name__ == "__main__":
-    app.run()
+    app.run() 
     
