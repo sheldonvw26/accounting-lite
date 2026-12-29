@@ -2,7 +2,7 @@ from flask import Flask, render_template, request, redirect, url_for
 from customer_model import Customer
 from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
 from product_model import Product
-from products_db import get_products_db, add_product_db
+from products_db import get_products_db, add_product_db, get_product_id, update_product_db
 
 
 app = Flask(__name__)
@@ -84,6 +84,7 @@ def products():
     products = get_products_db()
     return render_template("products.html", products=products)
 
+
 @app.route("/products/add", methods=["GET", "POST"])
 def add_product():
 
@@ -101,6 +102,25 @@ def add_product():
         return redirect(url_for("products"))
     
     return render_template("add_product.html")
+
+
+@app.route("/products/edit/<int:product_id>", methods=["POST", "GET"])
+def edit_product(product_id):
+    product = get_product_id(product_id)
+
+    if product is None:
+        return "Product not found", 404
+
+    if request.method == "POST":
+
+        product.description = request.form.get("description")
+        product.price = request.form.get("price")
+
+        update_product_db(product)
+
+        return redirect(url_for("products"))
+
+    return render_template("edit_product.html", product=product)
 
 
 if __name__ == "__main__":
