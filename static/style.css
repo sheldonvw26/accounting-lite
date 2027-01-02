@@ -413,6 +413,125 @@ body {
     background-color: #29466f;
 }
 
+/* ==========================================================================
+   ADD PRODUCTS TO INVOICE
+   ========================================================================== */
+
+.add-invoice-item-panel {
+    background-color: #ffffff;
+    max-width: 1100px;
+    margin: 0 auto 25px auto;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #dce2e9;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+}
+
+.add-invoice-item-panel h1 {
+    font-size: 19px;
+    color: #172b4d;
+    margin-top: 0;
+    margin-bottom: 25px;
+}
+
+/* Form layout */
+
+.add-invoice-item-panel form {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 150px auto;
+    gap: 10px 18px;
+    align-items: end;
+}
+
+/* Labels */
+
+.add-invoice-item-panel label:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+.add-invoice-item-panel label:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.add-invoice-item-panel label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #475569;
+}
+
+/* Product dropdown and quantity input */
+
+.add-invoice-item-panel select,
+.add-invoice-item-panel input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+    color: #263238;
+}
+
+.add-invoice-item-panel select {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.add-invoice-item-panel input {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.add-invoice-item-panel select:focus,
+.add-invoice-item-panel input:focus {
+    outline: none;
+    border-color: #38bdf8;
+}
+
+/* Add product button */
+
+.add-invoice-item-panel button {
+    grid-column: 3;
+    grid-row: 2;
+    background-color: #172b4d;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.add-invoice-item-panel button:hover {
+    background-color: #29466f;
+}
+
+/* Responsive layout */
+
+@media (max-width: 650px) {
+
+    .add-invoice-item-panel form {
+        grid-template-columns: 1fr;
+    }
+
+    .add-invoice-item-panel label:nth-of-type(1),
+    .add-invoice-item-panel label:nth-of-type(2),
+    .add-invoice-item-panel select,
+    .add-invoice-item-panel input,
+    .add-invoice-item-panel button {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .add-invoice-item-panel button {
+        width: 100%;
+    }
+
+}
 
 /* ==========================================================================
    INVOICE DOCUMENT
@@ -767,7 +886,7 @@ body {
     }
 
     .sidebar,
-    .invoice-toolbar {
+    .invoice-toolbar, .add-invoice-item-panel {
         display: none !important;
     }
 

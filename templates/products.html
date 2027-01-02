@@ -80,7 +80,7 @@
 
                     <tr>
                         <td>{{ product.description }}</td>
-                        <td>{{ product.price }}</td>
+                        <td>R{{"%.2f"|format(product.price) }}</td>
 
                         <td>
                             <a href="{{ url_for('edit_product', product_id=product.id) }}">

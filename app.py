@@ -3,10 +3,10 @@ from customer_model import Customer
 from customers_db import add_customer_db, get_customers_db, update_customer, get_customer_by_id, delete_customer
 from product_model import Product
 from products_db import get_products_db, add_product_db, get_product_id, update_product_db, delete_product
-from invoice_model import Invoice
+from invoice_model import Invoice , InvoiceItem
 from invoice_db import get_invoices_db, add_invoice_db, get_next_invoice_number, get_invoice_id
-from invoice_items_db import get_invoice_items
-
+from invoice_items_db import get_invoice_items, add_invoice_item
+ 
 app = Flask(__name__)
 
 #---------------------------------------------------------------------------------HOME PAGE-------------------------------------------------------------------------------
@@ -173,11 +173,12 @@ def add_invoice():
             status = "draft"
         )
         add_invoice_db(invoice)
-        return redirect(url_for("invoices"))
+        return redirect(url_for("invoice_detail", invoice_id=invoice.id))
 
     return render_template("add_invoice.html", customers=customers)
 
-@app.route("/invoices/<int:invoice_id>", methods=["GET"])
+
+@app.route("/invoices/<int:invoice_id>", methods=["GET","POST"])
 def invoice_detail(invoice_id):
 
     invoice = get_invoice_id(invoice_id)
@@ -186,11 +187,30 @@ def invoice_detail(invoice_id):
         return f"Invoice not found", 404
     
     invoice.items = get_invoice_items(invoice)
+    products = get_products_db()
 
-    return render_template("invoice_details.html", invoice=invoice)
+    if request.method == "POST":
+        product_id = int(request.form.get("product_id"))
+        quantity =  int(request.form.get("quantity"))
 
+        product = get_product_id(product_id)
+        if product is None:
+            return "Product does not exist"
 
+        invoice_item = InvoiceItem(
+            invoice= invoice,
+            product= product,
+            quantity= quantity,
+            price= product.price
 
+        )
+        result = add_invoice_item(invoice, invoice_item)             #result recieves the returned value of add_invoice_item
+
+        if result == "Items Added":
+            return redirect(url_for("invoice_detail", invoice_id=invoice.id))
+
+    return render_template("invoice_details.html", invoice=invoice , products=products)
+    
 
 if __name__ == "__main__":
     app.run() 
