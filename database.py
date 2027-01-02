@@ -55,6 +55,22 @@ cursor.execute(
     )"""
 )
 
+# Creates users table for authentication
+
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    full_name TEXT NOT NULL,
+    email TEXT NOT NULL COLLATE NOCASE UNIQUE,
+    password_hash TEXT NOT NULL,
+    role TEXT NOT NULL DEFAULT 'bookkeeper'
+        CHECK(role IN ('admin', 'bookkeeper')),
+    is_active INTEGER NOT NULL DEFAULT 1
+        CHECK(is_active IN (0, 1)),
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+)
+""")
+
 connection.commit()
 
 
